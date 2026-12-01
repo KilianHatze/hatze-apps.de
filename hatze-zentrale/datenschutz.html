@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz – Hatze Zentrale</title>
+<meta name="description" content="Datenschutzerklärung des Programms Hatze Zentrale für Windows.">
+<link rel="canonical" href="https://hatze-apps.de/hatze-zentrale/datenschutz.html">
+<meta name="theme-color" content="#eef1ec">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="kopf"><div class="rahmen">
+  <a class="marke" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#17201c"/><rect x="15" y="14" width="9" height="36" rx="4.5" fill="#e9b949"/><rect x="40" y="14" width="9" height="36" rx="4.5" fill="#b9eed0"/><rect x="15" y="28" width="34" height="8" rx="4" fill="#f2c94c" transform="rotate(-8 32 32)"/></svg>Hatze Apps</a>
+  <nav aria-label="Hauptnavigation"><a href="/#iptv">IPTV Pro</a><a href="/#notizen">Notizen</a><a href="/#hatzefit">HatzeFit</a><a href="/#lernen">Lernen Hatze</a><a href="/#kontakt">Support</a></nav>
+</div></header>
+<main>
+<div class="rahmen">
+
+<article class="doc">
+<h1>Datenschutz – Hatze Zentrale</h1>
+<p class="stand">Stand: 1. Dezember 2026 · Gilt für Hatze Zentrale unter Windows ab Version 0.1 und die zugehörige Fernbedienung für Android.</p>
+<h2>Verantwortlich</h2>
+<div class="box">
+<p><strong>Kilian Manuel Hatzenbühler</strong> (Entwicklername „Kilian Hatze“)</p>
+<p>Hauptstraße 46<br>67258 Heßheim<br>Deutschland</p>
+<p>E-Mail: <a href="mailto:hatze.support@gmail.com">hatze.support@gmail.com</a></p>
+</div>
+
+<h2>1. Grundsatz</h2>
+<p>Hatze Zentrale ist ein Windows-Programm für Entwickler von Android-Apps. Es läuft lokal auf deinem PC. Kleine Helfer im Programm („Agenten“) lesen Daten aus den Quellen, die du selbst einrichtest, lassen daraus Berichte und Entwürfe schreiben und legen dir alles zur Durchsicht vor. Nach außen geht nur, was du vorher ausdrücklich freigegeben („unterschrieben“) hast.</p>
+<p>Ich als Anbieter erhalte keine Daten aus dem Programm: Es gibt keinen Server von mir, kein Benutzerkonto, keine Werbung, keine Nutzungsstatistik und keine Absturzberichte an mich. Alle Verbindungen gehen direkt von deinem PC zu den Diensten, die du einrichtest, mit deinen eigenen Zugängen. Für die Daten, die du mit dem Programm verarbeitest, etwa Mails deiner Kunden oder Bewertungen deiner Apps, bist du selbst verantwortlich.</p>
+
+<h2>2. Was das Programm liest</h2>
+<p>Jede Quelle ist nur aktiv, wenn du sie einrichtest. Ohne Einrichtung liest das Programm nichts davon.</p>
+<ul>
+<li><strong>Google Play – Bewertungen, Antworten und Releases:</strong> Über ein Dienstkonto deines Google-Cloud-Projekts nutzt das Programm die Google Play Developer API (Berechtigung <code>androidpublisher</code>). Es liest die Bewertungen deiner Apps mit Text, Sternezahl, Gerät, App-Version und dem Namen, den die bewertende Person bei Google Play angibt. Es liest außerdem den Store-Eintrag deiner Apps (Titel, Kurzbeschreibung, Prüfsummen der Screenshots). Antworten auf Bewertungen veröffentlicht es und neue Versionen deiner App lädt es hoch, beides erst nach deiner Unterschrift.</li>
+<li><strong>Google Play – Abstürze:</strong> Mit demselben Dienstkonto liest das Programm über die Google Play Developer Reporting API (Berechtigung <code>playdeveloperreporting</code>) Absturz- und Hängerberichte deiner Apps: Fehlerart, einen Auszug des Stacktrace, App-Version und Anzahl.</li>
+<li><strong>Firebase Crashlytics über BigQuery:</strong> Hast du den Export von Crashlytics nach BigQuery eingerichtet, fragt das Programm diese Tabellen nur lesend ab (Berechtigung <code>bigquery.readonly</code>). Es liest nur Fehlerart, Ausnahme, Datei, Zeile, Funktion, die ersten Zeilen des Stacktrace, App-Version und Anzahlen. Kennungen von Nutzern oder Geräten verlassen BigQuery nicht.</li>
+<li><strong>Google Play – Finanzberichte:</strong> Mit demselben Dienstkonto liest das Programm die Verkaufs- und Einnahmenberichte der Play Console aus dem zugehörigen Cloud-Storage-Speicher, nur lesend (Berechtigung <code>devstorage.read_only</code>). Diese Berichte enthalten Bestellungen mit Datum, Produkt, Land und Betrag, aber keine Namen oder E-Mail-Adressen von Käufern.</li>
+<li><strong>Support-Postfach in Gmail:</strong> Nach deiner Anmeldung über Google (OAuth, mit deinem eigenen OAuth-Client) liest das Programm nur das Postfach, das du im Programm unter „Über dich“ einträgst (Berechtigung <code>gmail.readonly</code>). Mails mit dem Label „Rechnungen“ liest es, um Betrag, Datum und Absender deiner Rechnungen zu erfassen; PDF-Anhänge speichert es nur, wenn du die Belege für deine Buchhaltung auf deinen PC exportierst. Mails mit dem Label „Google Play“ liest es, um Fristen von Google zu erkennen. Mit der Berechtigung <code>gmail.compose</code> legt es Antwortentwürfe an, und zwar erst, nachdem du den Entwurf im Programm unterschrieben hast. Es sendet nie selbst eine E-Mail, löscht keine Nachrichten und ändert keine Labels.</li>
+<li><strong>Deine Projektordner:</strong> In Ordnern, die du auswählst, liest das Programm die Paketlisten deiner Apps (<code>pubspec.yaml</code>, <code>pubspec.lock</code>), die Betreffzeilen deiner Git-Commits, die Namen von Dateien, die App-Kennung, den App-Namen und die Ziel-SDK-Version aus den Android-Dateien sowie den Abschnitt „Cockpit“ der Datei <code>docs/STAND.md</code>. Mit dem Flutter-Werkzeug fragt es bei pub.dev die aktuellen Versionen der verwendeten Pakete ab und bereitet Paket-Updates in einem eigenen Zweig neben deinem Projekt vor. Schlüsseldateien wie <code>.env</code>, <code>key.properties</code> oder Keystores öffnet es nie; die Sicherheitsprüfung schaut nur auf Dateinamen, die Prüfung deiner Sicherungen nur auf Name, Größe und Datum von Dateien.</li>
+<li><strong>Deine Website:</strong> Trägst du einen Website-Ordner ein, ruft das Programm deine Website und die dort verlinkten Seiten ab, um kaputte Links zu finden, und liest über die öffentliche Schnittstelle von GitHub ohne Anmeldung, welche Releases deine Repositorys veröffentlicht haben. Änderungen an deiner Website lädt es erst nach deiner Unterschrift mit deinen eigenen Git-Zugangsdaten zu GitHub hoch.</li>
+</ul>
+
+<h2>3. Was an die KI geht</h2>
+<p>Die Berichte und Entwürfe schreibt Claude von Anthropic (Anthropic PBC, USA) über deinen eigenen API-Schlüssel. Die Übertragung läuft direkt von deinem PC zu Anthropic. Vor jeder Anfrage filtert das Programm die Daten: E-Mail-Adressen, Telefonnummern, Bestell- und Kundennummern, Zugangsdaten, Links, Namen, Schlüssel, IBAN und Kartennummern werden entfernt oder ersetzt. Bei Support-Mails gehen nur der gefilterte Betreff und der gefilterte Text an Claude, nie die Absenderadresse. Für die Beobachtung der Konkurrenz nutzt Claude die Websuche und den Abruf von Webseiten über Anthropic; die Suchbegriffe enthalten nur Namen und Themen von Apps. Sonst erhält Claude keine Werkzeuge und keinen Zugriff auf deinen PC, dein Postfach oder deine Konten. Es gelten die Bedingungen und die Datenschutzerklärung von Anthropic.</p>
+<p>Wählst du stattdessen lokale KI mit Ollama, bleibt alles auf deinem PC: Das Programm spricht dann nur mit Ollama auf demselben Rechner.</p>
+
+<h2>4. Was gespeichert wird</h2>
+<p>Berichte, Läufe, Bewertungen, Entwürfe, Rechnungsdaten, Fristen und Einstellungen speichert das Programm in einer lokalen Datenbank in deinem Windows-Benutzerprofil (<code>%APPDATA%\de.hatze\Hatze Zentrale</code>). Von Support-Mails speichert es Kennung, Datum, den gefilterten Betreff und den gefilterten Text, ohne Absenderadresse. Geheimnisse – dein API-Schlüssel, der Schlüssel des Dienstkontos, der OAuth-Client und die Gmail-Anmeldung – liegen nur im geschützten Speicher von Windows, nie in der Datenbank. Eine Datensicherung des Programms ist eine Kopie dieser Datenbank und enthält daher keine dieser Geheimnisse.</p>
+<p>Beim Deinstallieren bleiben Datenbank, Sicherungskopien und Schlüssel erhalten, damit eine neue Installation sie weiter nutzen kann. Setzt du beim Deinstallieren das Häkchen „Auch alle Daten löschen“, löscht das Programm diesen Ordner vollständig.</p>
+
+<h2>5. Fernbedienung für Android</h2>
+<p>Die Fernbedienung zeigt Büro, Mappe, Chat und Berichte deines PCs auf einem Android-Gerät. Sie verbindet sich direkt und verschlüsselt mit deinem PC, nur in privaten Netzen und nach einer Kopplung per QR-Code; kein Dienst im Internet sitzt dazwischen. Auf dem Gerät speichert sie nur die Kopplung, keine Berichte oder Mails.</p>
+
+<h2>6. Keine Weitergabe an Dritte</h2>
+<p>Das Programm gibt keine Daten an Dritte weiter. Verbindungen baut es nur auf zu Google (Google Play, Cloud Storage, BigQuery, Gmail, Anmeldung), zu Anthropic (Claude), über das Flutter-Werkzeug zu pub.dev, zu GitHub und zu deiner eigenen Website samt den dort verlinkten Seiten – jeweils nur, wenn du die Quelle eingerichtet hast. Mit lokaler KI kommt Ollama auf deinem PC dazu. Mir als Anbieter schickt es nichts.</p>
+
+<h2>7. Gmail-Daten und die Richtlinie von Google</h2>
+<p>Die Nutzung und Übertragung von Informationen, die Hatze Zentrale über Google-APIs erhält, hält sich an die <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, einschließlich der Anforderungen an die eingeschränkte Nutzung („Limited Use“). Daten aus Gmail nutzt das Programm nur, um eingehende Support-Mails zusammenzufassen, Antworten zu entwerfen, Rechnungen zu erfassen und Fristen von Google Play zu erkennen. Sie werden nicht für Werbung verwendet, nicht verkauft, nicht an Dritte weitergegeben und nicht zum Trainieren allgemeiner KI-Modelle genutzt. An Claude geht nur der gefilterte Text, der für die jeweilige Aufgabe nötig ist. Menschen lesen diese Daten nicht, außer du selbst im Programm.</p>
+
+<h2>8. Wenn du mir schreibst oder eine meiner Apps bewertest</h2>
+<p>Ich nutze Hatze Zentrale auch selbst. Schreibst du an <a href="mailto:hatze.support@gmail.com">hatze.support@gmail.com</a>, liest das Programm deine Nachricht wie oben beschrieben, damit ich dir schneller antworten kann. Deine E-Mail-Adresse geht dabei nicht an Claude, und die Antwort schicke ich selbst ab. Bewertest du eine meiner Apps bei Google Play, liest das Programm die Bewertung über die Schnittstelle von Google; dein Name geht nicht an Claude. Eine Antwort auf deine Bewertung veröffentlicht das Programm nur, nachdem ich sie gelesen und freigegeben habe. Rechtsgrundlage ist mein berechtigtes Interesse, Anfragen und Bewertungen zu meinen Apps zu beantworten (Art. 6 Abs. 1 lit. f DSGVO).</p>
+
+<h2>9. Zugriff widerrufen</h2>
+<p>Den Zugriff auf das Gmail-Postfach trennst du im Programm oder widerrufst ihn im Google-Konto unter „Sicherheit → Drittanbieter-Apps mit Kontozugriff“. Den Zugriff auf Google Play, Cloud Storage und BigQuery beendest du, indem du das Dienstkonto in der Play Console und in Google Cloud entfernst oder seinen Schlüssel löschst. Deinen API-Schlüssel bei Anthropic löschst du in der Claude Console. Die Fernbedienung entkoppelst du in den Einstellungen des Programms.</p>
+
+<h2>10. Testzeitraum und Kauf</h2>
+<p>Den Beginn des Testzeitraums speichert das Programm nur auf deinem PC. Sobald Hatze Zentrale im Microsoft Store erhältlich ist, gelten für Kauf und Lizenzprüfung die Bedingungen und die Datenschutzerklärung von Microsoft.</p>
+
+<h2>11. Kontakt und Impressum</h2>
+<p>Fragen zum Datenschutz beantworte ich unter <a href="mailto:hatze.support@gmail.com">hatze.support@gmail.com</a>. Antworten auf häufige Fragen zum Programm stehen unter <a href="/hatze-zentrale/fragen.html">Häufige Fragen</a>. Die Anbieterangaben stehen im <a href="/impressum.html">Impressum</a>.</p>
+
+<h2>Deine Rechte</h2>
+<p>Du hast nach der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreib dafür einfach an die oben genannte E-Mail-Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die Informationsfreiheit Rheinland-Pfalz.</p>
+</article>
+
+</div>
+</main>
+<footer class="fuss-seite"><div class="rahmen">
+  <div>© 2026 Kilian Hatze, Heßheim</div>
+  <nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="mailto:hatze.support@gmail.com">Kontakt</a></nav>
+</div></footer>
+</body>
+</html>

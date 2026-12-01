@@ -161,6 +161,9 @@ article.doc p, article.doc li { color: #2b3631; }
 article.doc ul { padding-left: 22px; }
 article.doc .box { background: #fff; border: 1px solid var(--linie); border-radius: 18px; padding: 18px 22px; margin: 16px 0; }
 article.doc .box p { margin: 4px 0; }
+/* Hatze Zentrale: häufige Fragen zum Aufklappen */
+article.doc details summary { cursor: pointer; font-weight: 700; color: var(--tinte); }
+article.doc details[open] summary { margin-bottom: 8px; }
 
 /* Mobil */
 @media (max-width: 1060px) {

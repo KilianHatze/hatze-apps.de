@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Häufige Fragen – Hatze Zentrale</title>
+<meta name="description" content="Antworten auf häufige Fragen zum Windows-Programm Hatze Zentrale: Kosten, Daten, Einrichtung, Testzeitraum.">
+<link rel="canonical" href="https://hatze-apps.de/hatze-zentrale/fragen.html">
+<meta name="theme-color" content="#eef1ec">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header class="kopf"><div class="rahmen">
+  <a class="marke" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#17201c"/><rect x="15" y="14" width="9" height="36" rx="4.5" fill="#e9b949"/><rect x="40" y="14" width="9" height="36" rx="4.5" fill="#b9eed0"/><rect x="15" y="28" width="34" height="8" rx="4" fill="#f2c94c" transform="rotate(-8 32 32)"/></svg>Hatze Apps</a>
+  <nav aria-label="Hauptnavigation"><a href="/#iptv">IPTV Pro</a><a href="/#notizen">Notizen</a><a href="/#hatzefit">HatzeFit</a><a href="/#lernen">Lernen Hatze</a><a href="/#kontakt">Support</a></nav>
+</div></header>
+<main>
+<div class="rahmen">
+
+<article class="doc">
+<h1>Häufige Fragen – Hatze Zentrale</h1>
+<p class="stand">Gilt für Hatze Zentrale unter Windows ab Version 0.1.</p>
+<p>Hatze Zentrale ist ein Windows-Programm mit KI-Agenten für Entwickler von Android-Apps. Hier stehen die Antworten auf das, was Nutzer oft wissen wollen; dieselben Antworten stehen im Programm unter „Anleitung“.</p>
+<nav class="box" aria-label="Inhalt">
+<p><strong>Inhalt</strong></p>
+<ul>
+<li><a href="#zentrale">Was die Zentrale ist</a></li>
+<li><a href="#kosten">Kosten</a></li>
+<li><a href="#daten">Daten und Datenschutz</a></li>
+<li><a href="#einrichtung">Einrichtung</a></li>
+<li><a href="#alltag">Arbeit im Alltag</a></li>
+<li><a href="#probleme">Wenn etwas nicht geht</a></li>
+<li><a href="#testzeit">Testzeitraum und Kauf</a></li>
+<li><a href="#technik">Technik</a></li>
+</ul>
+</nav>
+
+<h2 id="zentrale">Was die Zentrale ist</h2>
+<details class="box" id="was">
+<summary>Was macht die Hatze Zentrale?</summary>
+<p>Die Zentrale ist ein Büro mit KI-Agenten auf deinem Windows-PC, für Entwickler von Android-Apps. Die Agenten lesen deine Projekte, Bewertungen, Abstürze, Finanzberichte und Support-Mails und schreiben dir Berichte. Was nach außen ginge, entwerfen sie nur; entscheiden tust du.</p>
+</details>
+<details class="box" id="nicht">
+<summary>Was macht die Zentrale nicht?</summary>
+<p>Sie programmiert deine App nicht für dich und schickt nichts ohne deine Unterschrift ab. Sie berechnet keine Steuern und übermittelt nichts ans Finanzamt. Code lädt sie nie zu GitHub oder anderswo hoch.</p>
+</details>
+<details class="box" id="unterschrift">
+<summary>Was passiert ohne meine Unterschrift?</summary>
+<p>Nichts, was nach außen geht. Antworten auf Bewertungen, Mail-Entwürfe, Releases und Änderungen warten in der Unterschriftenmappe. Du kannst sie lesen, ändern, unterschreiben oder ablehnen.</p>
+</details>
+
+<h2 id="kosten">Kosten</h2>
+<details class="box" id="lauf">
+<summary>Was kostet ein Lauf?</summary>
+<p>Die Agenten fragen Claude über deinen eigenen API-Schlüssel von Anthropic; du zahlst Anthropic nach Verbrauch. Ein Lauf kostet je nach Datenmenge meist einige Cent. Die Zentrale zeigt den Verbrauch je Agent im Profil.</p>
+</details>
+<details class="box" id="grenzen">
+<summary>Wie halte ich die Kosten klein?</summary>
+<p>Jeder Agent hat ein Gehaltslimit in Euro im Monat (neu 2 €) und ein Tageslimit für Läufe; beides änderst du im Profil. Lege zusätzlich in der Claude Console ein Ausgabelimit („Spend limits“) fest. Agenten, die du nicht brauchst, lässt du ruhen.</p>
+</details>
+<details class="box" id="guthaben">
+<summary>Was passiert, wenn mein Guthaben bei Anthropic leer ist?</summary>
+<p>Dann pausieren alle Agenten zugleich, und das Büro zeigt eine Leiste mit Lösung und „Erneut versuchen“. Ist nur das Ausgabelimit erreicht, geht es am Monatsersten von selbst weiter.</p>
+</details>
+<details class="box" id="kostenlos">
+<summary>Geht es auch ohne laufende Kosten?</summary>
+<p>Ja, mit lokaler KI über Ollama auf deinem PC. Das kostet nichts und braucht kein Internet, ist aber deutlich langsamer und ungenauer als Claude und braucht viel Arbeitsspeicher. Die Konkurrenzbeobachtung geht damit nicht, weil sie im Netz sucht.</p>
+</details>
+
+<h2 id="daten">Daten und Datenschutz</h2>
+<details class="box" id="anthropic">
+<summary>Was geht an Anthropic, und was bleibt auf meinem PC?</summary>
+<p>Alles liegt auf deinem PC. An Claude geht nur, was ein Agent für seinen Bericht braucht, etwa gekürzte Bewertungen oder Betreffzeilen, und das erst, nachdem der Filter es geprüft hat. Unter Einstellungen → KI-Anschluss steht genau, was an Claude geht.</p>
+</details>
+<details class="box" id="filter">
+<summary>Was macht der Filter?</summary>
+<p>Vor jedem Aufruf entfernt er Namen, Mail-Adressen, Telefonnummern, Bestellnummern, Links mit Zugangsdaten und Schlüssel. Jeder Lauf zeigt, was der Filter entfernt hat.</p>
+</details>
+<details class="box" id="schluessel">
+<summary>Liest die Zentrale meine Schlüsseldateien?</summary>
+<p>Nein. Dateien wie .env, key.properties oder Keystores öffnet sie nie, auch nicht für eine Prüfsumme. Die Sicherheitsprüfung schaut nur auf Dateinamen. Deinen API-Schlüssel und die Google-Zugänge legt die App im sicheren Speicher von Windows ab.</p>
+</details>
+<details class="box" id="sicherung">
+<summary>Wo liegen meine Daten, und wie sichere ich sie?</summary>
+<p>In einer Datenbank in deinem Benutzerordner unter AppData. Unter Einstellungen → Sicherung legst du eine Kopie an, etwa auf einen USB-Stick, und spielst sie bei Bedarf zurück.</p>
+</details>
+
+<h2 id="einrichtung">Einrichtung</h2>
+<details class="box" id="welche_agenten">
+<summary>Welche Agenten brauche ich?</summary>
+<p>Das sagt dir der Einrichtungs-Assistent: Er schaut in deine Projekte und teilt die Agenten in „sofort bereit“, „lohnt sich“ und „passt gerade nicht“. Wer nicht passt, ruht: Er bleibt im Büro, läuft aber nicht. Später nennt die Seite „Team“ unter „Empfehlungen“, wer dir noch helfen könnte.</p>
+</details>
+<details class="box" id="google_play">
+<summary>Warum dauert die Einrichtung von Google Play einige Stunden?</summary>
+<p>Google schaltet ein neues Dienstkonto erst nach einiger Zeit frei. Die Zentrale zeigt solange „wartet“, prüft stündlich nach und meldet sich, sobald es geht. Nach einem Tag ohne Freischaltung zeigt sie einen Fehler mit Lösung.</p>
+</details>
+<details class="box" id="gmail">
+<summary>Warum muss meine Google-App für Gmail „In Produktion“ sein?</summary>
+<p>Im Testmodus läuft die Anmeldung bei Google nach sieben Tagen ab, und Pia kann dein Support-Postfach nicht mehr lesen. Die Zentrale liest nur das Postfach, das du unter „Über dich“ einträgst, und schreibt Entwürfe erst nach deiner Unterschrift.</p>
+</details>
+<details class="box" id="bucket">
+<summary>Was ist der Bucket für die Finanzberichte?</summary>
+<p>Google Play legt deine Berichte in einem eigenen Speicher bei Google Cloud ab. Die Adresse steht in der Play Console unter „Berichte zu Google Play-Apps“; der Ablauf „Finanzberichte“ zeigt dir, wo genau.</p>
+</details>
+<details class="box" id="projekte">
+<summary>Welche Projekte findet die Zentrale?</summary>
+<p>Flutter-Projekte in den Ordnern, die du einträgst. Ordner, die mit „_“ oder einem Punkt beginnen, überspringt sie. Kommt ein neues Projekt dazu, legt sie eine Liste zum Abhaken in die Mappe.</p>
+</details>
+
+<h2 id="alltag">Arbeit im Alltag</h2>
+<details class="box" id="buero">
+<summary>Wie lese ich das Büro?</summary>
+<p>Jede Figur ist ein Agent, der Punkt am Namensschild zeigt den Zustand: mint arbeitet oder fertig, gelb pausiert, rot hatte einen Fehler. Ein hohler Punkt heißt „nicht eingerichtet“ oder „ruht“. Ein Klick auf eine Figur öffnet ihr Profil.</p>
+</details>
+<details class="box" id="hanna">
+<summary>Wie stelle ich einen neuen Agenten ein?</summary>
+<p>Über Hanna: Ein Klick auf einen freien Platz oder „Mit Hanna besprechen“ unter „Empfehlungen“. Nach fünf Fragen schlägt sie ein Stellenprofil vor und lässt den Neuen einmal zur Probe arbeiten. Eingestellt ist er erst mit deiner Unterschrift.</p>
+</details>
+<details class="box" id="code">
+<summary>Ändert die Zentrale meinen Code?</summary>
+<p>Paket-Updates bereitet sie in einem eigenen Zweig neben deinem Projekt vor, prüft sie mit Analyse und Tests und führt sie erst nach deiner Unterschrift lokal zusammen. Für neue Funktionen schreibt Ida einen Arbeitsauftrag, den du in dein Werkzeug zum Programmieren kopierst.</p>
+</details>
+<details class="box" id="hochladen">
+<summary>Lädt die Zentrale etwas hoch?</summary>
+<p>Nur, was du unterschreibst: etwa eine Antwort auf eine Bewertung, einen Release in die Play Console oder eine Änderung an deiner Website. Code-Zweige bleiben auf deinem PC.</p>
+</details>
+<details class="box" id="luecken">
+<summary>Woher weiß ich, ob alles im Blick ist?</summary>
+<p>Die Seite „Dienste“ zeigt je Projekt, welche Dienste deine Apps nutzen und welcher Agent sich darum kümmert. Rot ist eine Lücke, gelb braucht Aufmerksamkeit. Dort stehen auch Fristen, etwa von Google Play.</p>
+</details>
+
+<h2 id="probleme">Wenn etwas nicht geht</h2>
+<details class="box" id="rot">
+<summary>Ein Agent ist rot oder „nicht eingerichtet“. Was tun?</summary>
+<p>Ein Klick auf die Figur öffnet das Profil mit dem Fehler, einer Lösung und dem Weg zur Einrichtung. „Einrichtung prüfen“ zeigt alle Anschlüsse auf einen Blick, mit Ampel.</p>
+</details>
+<details class="box" id="uhr">
+<summary>Google lehnt ab, obwohl alles stimmt.</summary>
+<p>Geht die Uhr deines PCs um mehr als fünf Minuten falsch, lehnt Google die Anmeldung ab. Die Zentrale erkennt das und bietet „Zeiteinstellungen öffnen“ an. Kurz nach dem Anlegen eines Dienstkontos ist auch „wartet“ normal.</p>
+</details>
+<details class="box" id="ohne_netz">
+<summary>Was passiert ohne Internet?</summary>
+<p>Läufe, die am Netz scheitern, startet die Zentrale alle zehn Minuten neu, höchstens sechsmal. Du verlierst nichts; Berichte und Mappe bleiben lesbar.</p>
+</details>
+<details class="box" id="support">
+<summary>Wie erreiche ich den Support?</summary>
+<p>Per Mail an <a href="mailto:hatze.support@gmail.com">hatze.support@gmail.com</a>. Lege den Text aus „Diagnose kopieren“ bei: Er nennt Version, Windows und den Stand der Anschlüsse, aber keine Schlüssel, Namen, Adressen oder Pfade.</p>
+</details>
+
+<h2 id="testzeit">Testzeitraum und Kauf</h2>
+<details class="box" id="test">
+<summary>Wie lange kann ich die Zentrale testen?</summary>
+<p>14 Tage ab dem ersten Start, mit vollem Umfang. Die Kopfzeile zeigt, wie viele Tage noch bleiben.</p>
+</details>
+<details class="box" id="danach">
+<summary>Was passiert nach dem Testzeitraum?</summary>
+<p>Du kannst weiter alles lesen: Büro, Berichte, Mappe und Einstellungen. Es läuft aber kein Agent mehr. Was du schon unterschrieben hast, geht noch raus. Nach dem Kauf geht es ohne neue Einrichtung weiter.</p>
+</details>
+<details class="box" id="preis">
+<summary>Was kostet die Zentrale?</summary>
+<p>Der Preis folgt nach der Beta; kaufen wirst du sie im Microsoft Store. Die Kosten für Claude zahlst du davon getrennt direkt an Anthropic.</p>
+</details>
+<details class="box" id="beta">
+<summary>Was gilt für Beta-Tester?</summary>
+<p>Die Beta-Fassung läuft ohne Ablauf. Rückmeldungen gehen an <a href="mailto:hatze.support@gmail.com">hatze.support@gmail.com</a>, am besten mit dem Text aus „Diagnose kopieren“.</p>
+</details>
+
+<h2 id="technik">Technik</h2>
+<details class="box" id="windows">
+<summary>Auf welchen Rechnern läuft die Zentrale?</summary>
+<p>Auf Windows 10 und Windows 11. Für die Agenten braucht der PC Internet, außer mit lokaler KI. Läuft die App im Hintergrund, arbeiten die Agenten nach Zeitplan auch bei geschlossenem Fenster.</p>
+</details>
+<details class="box" id="fernbedienung">
+<summary>Gibt es die Zentrale auf dem Handy oder Tablet?</summary>
+<p>Als Fernbedienung für Android: Sie zeigt Büro, Mappe, Chat und Berichte und lässt dich unterschreiben. Gekoppelt wird per QR-Code, und sie arbeitet nur im Heimnetz, nicht in öffentlichen Netzen.</p>
+</details>
+<details class="box" id="mehrere_pcs">
+<summary>Kann ich die Zentrale auf mehreren PCs nutzen?</summary>
+<p>Jede Installation hat ihre eigenen Daten; sie gleichen sich nicht ab. Mit der Sicherung nimmst du deine Daten auf einen anderen PC mit. API-Schlüssel und Google-Zugänge sind nicht darin; die richtest du dort neu ein.</p>
+</details>
+
+<h2 id="kontakt">Keine Antwort gefunden?</h2>
+<p>Schreib an <a href="mailto:hatze.support@gmail.com">hatze.support@gmail.com</a>. Am schnellsten geht es mit „Diagnose kopieren“ unter Einstellungen → KI-Anschluss → „Einrichtung prüfen“: Der Text enthält keine Schlüssel, Namen oder Adressen, du fügst ihn selbst in die Mail ein.</p>
+<p>Was mit deinen Daten geschieht, steht ausführlich in der <a href="/hatze-zentrale/datenschutz.html">Datenschutzerklärung</a>.</p>
+</article>
+</div>
+</main>
+<footer class="fuss-seite"><div class="rahmen">
+  <div>© 2026 Kilian Hatze, Heßheim</div>
+  <nav aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="mailto:hatze.support@gmail.com">Kontakt</a></nav>
+</div></footer>
+</body>
+</html>
