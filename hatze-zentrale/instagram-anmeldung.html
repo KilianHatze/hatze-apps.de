@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram-Anmeldung – Hatze Zentrale</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eef1ec">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="kopf"><div class="rahmen">
+  <a class="marke" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#17201c"/><rect x="15" y="14" width="9" height="36" rx="4.5" fill="#e9b949"/><rect x="40" y="14" width="9" height="36" rx="4.5" fill="#b9eed0"/><rect x="15" y="28" width="34" height="8" rx="4" fill="#f2c94c" transform="rotate(-8 32 32)"/></svg>Hatze Apps</a>
+</div></header>
+<main>
+<div class="rahmen">
+<article class="doc">
+<h1>Instagram-Anmeldung</h1>
+<p id="text">Diese Seite gehört zum Windows-Programm Hatze Zentrale. Sie nimmt nach der Anmeldung bei Instagram den Code entgegen und gibt ihn an die Zentrale auf deinem PC weiter. Gespeichert oder gesendet wird hier nichts.</p>
+<p id="ok" hidden><strong>Angemeldet.</strong> Die Zentrale hat die Anmeldung bekommen; du kannst dieses Fenster schließen.</p>
+<div id="code" hidden>
+<p>Die Zentrale hat die Anmeldung nicht von selbst bekommen. Kopiere diesen Code und füge ihn in der Zentrale unter „Code oder Adresse aus dem Browser“ ein.</p>
+<p><code id="wert"></code> <button id="kopieren" type="button">Kopieren</button></p>
+</div>
+<p id="fehler" hidden>Die Anmeldung wurde abgebrochen oder abgelehnt. Starte sie in der Zentrale neu.</p>
+</article>
+</div>
+</main>
+<script>
+// Liest den Code aus der Adresse und gibt ihn an die Zentrale auf
+// 127.0.0.1 weiter. Der Code gilt nur einmal, eine Stunde lang und nur
+// zusammen mit dem App-Geheimnis, das allein in der Zentrale liegt.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = (q.get('code') || '').replace(/#_?$/, '');
+  var zustand = q.get('state') || '';
+  if (!code) {
+    if (q.get('error')) document.getElementById('fehler').hidden = false;
+    return;
+  }
+  function zeigen() {
+    document.getElementById('wert').textContent = code;
+    document.getElementById('code').hidden = false;
+    document.getElementById('kopieren').onclick = function () {
+      navigator.clipboard.writeText(code);
+    };
+  }
+  // Der Browser fragt eventuell, ob die Seite auf Geräte im lokalen Netz
+  // zugreifen darf: Das ist die Zentrale auf deinem PC.
+  fetch('http://127.0.0.1:47613/instagram?code=' + encodeURIComponent(code) +
+      '&state=' + encodeURIComponent(zustand))
+    .then(function (a) {
+      if (a.ok) {
+        document.getElementById('ok').hidden = false;
+        history.replaceState(null, '', location.pathname);
+      } else {
+        zeigen();
+      }
+    })
+    .catch(zeigen);
+})();
+</script>
+</body>
+</html>
