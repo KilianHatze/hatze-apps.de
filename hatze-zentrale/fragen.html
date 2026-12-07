@@ -84,6 +84,10 @@
 <summary>Liest die Zentrale meine Schlüsseldateien?</summary>
 <p>Nein. Dateien wie .env, key.properties oder Keystores öffnet sie nie, auch nicht für eine Prüfsumme. Die Sicherheitsprüfung schaut nur auf Dateinamen. Deinen API-Schlüssel und die Google-Zugänge legt die App im sicheren Speicher von Windows ab.</p>
 </details>
+<details class="box" id="dieser_pc">
+<summary>Was prüft die Zentrale an meinem PC?</summary>
+<p>Bei seinem Lauf schaut Simon nach, ob der Virenschutz und die Firewall an sind, wie alt das letzte Windows-Update ist und ob das Systemlaufwerk verschlüsselt ist. Er liest das nur, ohne Adminrechte, und ändert nie etwas an Windows; nichts davon verlässt deinen PC. Das Ergebnis steht auf der Seite „Dienste“ unter „Dieser PC“, mit einem Knopf zu Windows-Sicherheit oder Windows Update. Ist der Virenschutz oder die Firewall für öffentliche Netze aus, liegt ein Hinweis in der Mappe.</p>
+</details>
 <details class="box" id="sicherung">
 <summary>Wo liegen meine Daten, und wie sichere ich sie?</summary>
 <p>In einer Datenbank in deinem Benutzerordner unter AppData. Unter Einstellungen → Sicherung legst du eine Kopie an, etwa auf einen USB-Stick, und spielst sie bei Bedarf zurück.</p>
@@ -91,6 +95,10 @@
 <details class="box" id="loeschfrist">
 <summary>Wie lange bleiben Mails und Bewertungen gespeichert?</summary>
 <p>Support-Mails, Bewertungen, Antwortentwürfe dazu und Berichte, die solche Daten enthalten, löscht die Zentrale 24 Monate nach Eingang von selbst. Rechnungen bleiben wegen der steuerlichen Aufbewahrung. Sicherungen, die du schon gemacht hast, ändert sie nicht.</p>
+</details>
+<details class="box" id="beitrag_bild">
+<summary>Wo liegt das Bild zu einem Beitrag, und wann wird es gelöscht?</summary>
+<p>Im Datenordner der Zentrale auf deinem PC, im Ordner „beitraege“, als JPEG im Format 4:5. Es geht nirgendwohin, bis du es selbst postest. 90 Tage, nachdem du den Beitrag als gepostet markiert oder abgelehnt hast, löscht die Zentrale es von selbst.</p>
 </details>
 
 <h2 id="einrichtung">Einrichtung</h2>
@@ -114,8 +122,20 @@
 <summary>Welche Projekte findet die Zentrale?</summary>
 <p>Flutter-Projekte in den Ordnern, die du einträgst. Ordner, die mit „_“ oder einem Punkt beginnen, überspringt sie. Kommt ein neues Projekt dazu, legt sie eine Liste zum Abhaken in die Mappe.</p>
 </details>
+<details class="box" id="programme">
+<summary>Welche Programme brauche ich?</summary>
+<p>Pflicht sind Flutter und Git, empfohlen ist VS Code. Für Android-Apps kommt Android Studio dazu, für Releases über GitHub die GitHub CLI, für Windows-Setups Inno Setup und für die lokale KI Ollama. Unter Einstellungen → Programme siehst du, was da ist; „Installieren“ nutzt winget von Windows und fragt vorher nach.</p>
+</details>
+<details class="box" id="tour">
+<summary>Kann ich die Tour noch einmal sehen?</summary>
+<p>Ja. Oben in der Anleitung startet „Tour durch die Zentrale“ sie jederzeit neu. In „Erste Schritte“ im Büro springt „Zeig mir“ zu jedem offenen Punkt.</p>
+</details>
 
 <h2 id="alltag">Arbeit im Alltag</h2>
+<details class="box" id="planen">
+<summary>Wie plane ich ein neues Projekt?</summary>
+<p>Mit „Neues Projekt planen“ oben im Büro: Du beschreibst deine Idee, Nele fragt nach und schreibt einen Projektplan. Er kommt als Vorgang in die Mappe. Erst mit deiner Unterschrift legt die Zentrale das Projekt in deinem Projektordner an, mit Grundgerüst, Vorlage und erstem Commit; hochgeladen wird nichts.</p>
+</details>
 <details class="box" id="buero">
 <summary>Wie lese ich das Büro?</summary>
 <p>Jede Figur ist ein Agent, der Punkt am Namensschild zeigt den Zustand: mint arbeitet oder fertig, gelb pausiert, rot hatte einen Fehler. Ein hohler Punkt heißt „nicht eingerichtet“ oder „ruht“. Ein Klick auf eine Figur öffnet ihr Profil.</p>
@@ -128,17 +148,41 @@
 <summary>Ändert die Zentrale meinen Code?</summary>
 <p>Paket-Updates bereitet sie in einem eigenen Zweig neben deinem Projekt vor, prüft sie mit Analyse und Tests und führt sie erst nach deiner Unterschrift lokal zusammen. Für neue Funktionen schreibt Ida einen Arbeitsauftrag, den du in dein Werkzeug zum Programmieren kopierst.</p>
 </details>
+<details class="box" id="pruefen">
+<summary>Wie prüft die Zentrale Paket-Updates und Releases?</summary>
+<p>In einem eigenen Arbeitsordner neben deinem Projekt: Sie holt die Pakete und führt flutter analyze und flutter test aus. Nur wenn beides grün ist, kommt ein Vorschlag in die Mappe; sonst nennt der Bericht den ersten Fehler. Vor einem Release prüft sie den Stand genauso. Dein Projekt selbst ändert sich erst mit deiner Unterschrift.</p>
+</details>
 <details class="box" id="hochladen">
 <summary>Lädt die Zentrale etwas hoch?</summary>
-<p>Nur, was du unterschreibst: etwa eine Antwort auf eine Bewertung, einen Release in die Play Console oder eine Änderung an deiner Website. Code-Zweige bleiben auf deinem PC.</p>
+<p>Nur, was du unterschreibst: etwa eine Antwort auf eine Bewertung, einen Release in die Play Console oder bei GitHub oder eine Änderung an deiner Website. Code-Zweige bleiben auf deinem PC.</p>
+</details>
+<details class="box" id="ohne_play">
+<summary>Kann die Zentrale Apps außerhalb von Google Play veröffentlichen?</summary>
+<p>Ja, als Release bei GitHub: Im Profil von Mara trägst du das Repository und die Dateien ein (Setup, ZIP, APK). Mara schlägt neue Versionen vor, die Zentrale baut und prüft die Release-Fassungen, und erst deine Unterschrift legt das Release an und trägt die neue Version in die version.json für die Update-Prüfung deiner App ein. Dafür braucht es die GitHub CLI (gh) mit deiner Anmeldung; die Zentrale liest dabei kein Token, und dein Projekt selbst lädt sie nicht hoch.</p>
 </details>
 <details class="box" id="posten">
 <summary>Wie poste ich einen Beitrag von Mara?</summary>
 <p>Unterschreibe ihn in der Mappe und klicke auf „Jetzt posten“. Die Zentrale kopiert den Text (bei YouTube den Titel), zeigt das Bild im Explorer und öffnet Instagram oder YouTube Studio im Browser. Du ziehst das Bild hinein, fügst den Text ein und markierst den Beitrag danach als gepostet, auf Wunsch mit Link.</p>
 </details>
+<details class="box" id="neuerungen">
+<summary>Wo sehe ich, was sich in meinen Apps geändert hat?</summary>
+<p>In „Dokumente\Hatze-Neuerungen“ liegt je App ein Word-Dokument mit den Neuerungen jeder Version. Die Zentrale ergänzt es nach jedem Release und nach übernommenen Änderungen; was noch in keiner Version steckt, steht oben unter „Seit …“. Ordner und „Alle neu schreiben“ findest du im Profil von Mara. Die Dokumente bleiben auf deinem PC.</p>
+</details>
+<details class="box" id="ideen">
+<summary>Woher kommen die Ideen auf der Tafel?</summary>
+<p>Von dir (auf der Seite „Ideen“, im Team-Chat mit „@Ideen App: Idee“ oder an der Fernbedienung) und von den Agenten: Bela und Pia notieren Wünsche aus Bewertungen und Mails, Konrad Funktionen der Konkurrenz mit Quelle, Vera ihre Vorschläge, Theo und Simon größere Probleme. Ähnliche Ideen derselben App zählen als „gewünscht“ hoch; aus Bewertungen und Mails steht nur die zusammengefasste Idee da, nie der Text der Nutzer. „Mit Ida planen“ macht aus einer Idee einen Arbeitsauftrag in der Mappe, danach wandert die Karte von selbst bis „Veröffentlicht“.</p>
+</details>
+<details class="box" id="posten_allein">
+<summary>Postet die Zentrale ohne mich?</summary>
+<p>Nein. Mara schreibt nur Entwürfe. Nach deiner Unterschrift bereitet die Zentrale mit „Jetzt posten“ alles vor: Text in der Zwischenablage, Bild im Explorer, Instagram oder YouTube Studio im Browser. Posten tust du selbst.</p>
+</details>
 <details class="box" id="luecken">
 <summary>Woher weiß ich, ob alles im Blick ist?</summary>
 <p>Die Seite „Dienste“ zeigt je Projekt, welche Dienste deine Apps nutzen und welcher Agent sich darum kümmert. Rot ist eine Lücke, gelb braucht Aufmerksamkeit. Dort stehen auch Fristen, etwa von Google Play.</p>
+</details>
+<details class="box" id="datensicherheit">
+<summary>Hilft die Zentrale beim Formular „Datensicherheit“ in Google Play?</summary>
+<p>Ja, so weit es ohne Schnittstelle von Google geht: Simon leitet aus den Berechtigungen deiner App und den Paketen in der pubspec.yaml ab, welche Datenarten du dort wahrscheinlich angeben musst, etwa Absturzprotokolle oder Kaufverlauf. In seinem Profil hakst du einmal ab, was in der Play Console steht. Kommt später eine neue Datenart dazu, liegt ein Hinweis in der Mappe. Das Formular füllst du selbst aus; die Zentrale ändert dort nichts.</p>
 </details>
 
 <h2 id="probleme">Wenn etwas nicht geht</h2>
