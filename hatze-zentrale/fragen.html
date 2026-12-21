@@ -46,11 +46,11 @@
 </details>
 <details class="box" id="nicht">
 <summary>Was macht die Zentrale nicht?</summary>
-<p>Sie programmiert deine App nicht für dich und schickt nichts ohne deine Unterschrift ab. Sie berechnet keine Steuern und übermittelt nichts ans Finanzamt. Code lädt sie nie zu GitHub oder anderswo hoch.</p>
+<p>Sie programmiert deine App nicht für dich und schickt nichts ohne deine Unterschrift ab (einzige Ausnahme in der eigenen Fassung: Maras Anfragen an Kanäle, wenn du es einschaltest). Sie berechnet keine Steuern und übermittelt nichts ans Finanzamt. Code lädt sie nie zu GitHub oder anderswo hoch.</p>
 </details>
 <details class="box" id="unterschrift">
 <summary>Was passiert ohne meine Unterschrift?</summary>
-<p>Nichts, was nach außen geht. Antworten auf Bewertungen, Mail-Entwürfe, Releases und Änderungen warten in der Unterschriftenmappe. Du kannst sie lesen, ändern, unterschreiben oder ablehnen.</p>
+<p>Nichts, was nach außen geht. Antworten auf Bewertungen, Mail-Entwürfe, Releases und Änderungen warten in der Unterschriftenmappe. Du kannst sie lesen, ändern, unterschreiben oder ablehnen. Einzige Ausnahme, nur in der eigenen Fassung und nicht in der Verkaufsfassung: Schaltest du es ein, gehen Maras Anfragen an Kanäle per Mail über dein eigenes Gmail-Konto von selbst raus.</p>
 </details>
 
 <h2 id="kosten">Kosten</h2>
@@ -61,6 +61,10 @@
 <details class="box" id="grenzen">
 <summary>Wie halte ich die Kosten klein?</summary>
 <p>Jeder Agent hat ein Gehaltslimit in Euro im Monat (neu 2 €) und ein Tageslimit für Läufe; beides änderst du im Profil. Lege zusätzlich in der Claude Console ein Ausgabelimit („Spend limits“) fest. Agenten, die du nicht brauchst, lässt du ruhen.</p>
+</details>
+<details class="box" id="fable">
+<summary>Kostet Fable extra?</summary>
+<p>Mit dem API-Schlüssel wählst du unter „KI-Anschluss“ ein Modell für alle Agenten. Nimmst du Fable, das stärkste Modell, kostet jeder Lauf mehr als mit Opus oder Sonnet; das Gehaltslimit je Agent gilt trotzdem. Die Zentrale löst selbst nie Nutzungs-Credits oder andere Zusatzkosten aus, die du nicht eingestellt hast.</p>
 </details>
 <details class="box" id="guthaben">
 <summary>Was passiert, wenn mein Guthaben bei Anthropic leer ist?</summary>
@@ -83,6 +87,10 @@
 <details class="box" id="schluessel">
 <summary>Liest die Zentrale meine Schlüsseldateien?</summary>
 <p>Nein. Dateien wie .env, key.properties oder Keystores öffnet sie nie, auch nicht für eine Prüfsumme. Die Sicherheitsprüfung schaut nur auf Dateinamen. Deinen API-Schlüssel und die Google-Zugänge legt die App im sicheren Speicher von Windows ab.</p>
+</details>
+<details class="box" id="skill_schaden">
+<summary>Kann ein Skill der Zentrale schaden?</summary>
+<p>Kaum. Ins Regal kommt nur Text, keine Skripte, Programme oder Befehle, und erst nach Simons Prüfung und deiner Unterschrift. Die Agenten lesen ihn nur als Anleitung, die Regeln der Zentrale gehen vor, und der Filter entfernt auch darin Geheimes. Ändert jemand die Dateien später, erkennt die Zentrale das an der Prüfsumme und benutzt den Skill nicht mehr.</p>
 </details>
 <details class="box" id="dieser_pc">
 <summary>Was prüft die Zentrale an meinem PC?</summary>
@@ -170,7 +178,7 @@
 </details>
 <details class="box" id="reichweite">
 <summary>Postet die Zentrale Kommentare auf YouTube?</summary>
-<p>Nein. Mit einem eigenen Schlüssel für die YouTube Data API sucht Konrad nur lesend Videos und Kommentare, bei denen deine App wirklich hilft. Mara schreibt dazu Antworten, die immer mit dem Hinweis beginnen, dass du der Entwickler bist; du unterschreibst und postest selbst mit „Jetzt posten“. Anfragen an Kanäle landen nach deiner Unterschrift als Entwurf in deinem Gmail, neue Store-Texte gehen erst dann zu Google; gesendet oder gepostet wird nie von allein.</p>
+<p>Nein. Mit einem eigenen Schlüssel für die YouTube Data API sucht Konrad nur lesend Videos und Kommentare, bei denen deine App wirklich hilft. Mara schreibt dazu Antworten, die immer mit dem Hinweis beginnen, dass du der Entwickler bist; du unterschreibst und postest selbst mit „Jetzt posten“. Anfragen an Kanäle landen nach deiner Unterschrift als Entwurf in deinem Gmail, neue Store-Texte gehen erst dann zu Google; gepostet wird nie von allein, und nur in der eigenen Fassung (nicht in der Verkaufsfassung) kannst du einschalten, dass Anfragen an Kanäle per Mail über dein eigenes Gmail-Konto von selbst rausgehen: nur an die Adresse, die der Kanal öffentlich nennt, nach einem Tag Wartezeit und an jeden Kanal nur einmal.</p>
 </details>
 <details class="box" id="neuerungen">
 <summary>Wo sehe ich, was sich in meinen Apps geändert hat?</summary>
