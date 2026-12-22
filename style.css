@@ -204,3 +204,11 @@ article.doc details[open] summary { margin-bottom: 8px; }
 .bildpaar figure { margin: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 48px -20px rgba(0,0,0,.6); }
 @media (max-width: 1060px) { .bildpaar { justify-self: start; max-width: 100%; grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .bildpaar { grid-template-columns: 1fr; } .fenster { margin-top: 56px; } .fenster .leiste i { width: 32px; } .fenster .leiste i::before, .fenster .leiste i:nth-of-type(3)::after { left: 11px; } }
+
+/* Hatze Soccer */
+.kapitel.soccer { background: #0e1636; color: #eaf0ff; --akzent: #ffc21a; }
+.querhandy { margin: 88px auto 0; max-width: 980px; }
+.querhandy .geraet { padding: 12px; background: #0b0b0b; border-radius: 40px; box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 40px 80px -30px rgba(0,0,0,.7); }
+.querhandy .geraet img { border-radius: 29px; }
+.querhandy figcaption { text-align: center; font-size: 15px; opacity: .75; margin-top: 16px; }
+@media (max-width: 560px) { .querhandy { margin-top: 56px; } .querhandy .geraet { padding: 6px; border-radius: 20px; } .querhandy .geraet img { border-radius: 15px; } }
