@@ -72,13 +72,25 @@
 </details>
 <details class="box" id="kostenlos">
 <summary>Geht es auch ohne laufende Kosten?</summary>
-<p>Ja, mit lokaler KI über Ollama auf deinem PC. Das kostet nichts und braucht kein Internet, ist aber deutlich langsamer und ungenauer als Claude und braucht viel Arbeitsspeicher. Die Konkurrenzbeobachtung geht damit nicht, weil sie im Netz sucht.</p>
+<p>Ja, mit der kostenlosen KI auf deinem PC über Ollama. Sie kostet nichts und braucht für die KI kein Internet, ist aber langsamer und ungenauer als Claude und braucht viel Arbeitsspeicher. Einrichten geht unter Einstellungen → KI-Anschluss mit „Kostenlose KI auf deinem PC“ in vier Schritten.</p>
+</details>
+<details class="box" id="api_noetig">
+<summary>Brauche ich einen API-Schlüssel?</summary>
+<p>Nein. Mit der kostenlosen KI auf deinem PC arbeiten die meisten Agenten ohne Schlüssel und ohne laufende Kosten. Mit Claude sind die Ergebnisse aber besser und kommen schneller, und die Suche nach der Konkurrenz geht nur mit Claude.</p>
+</details>
+<details class="box" id="gemischt">
+<summary>Was ist „Gemischt“?</summary>
+<p>Eine Wahl unter Einstellungen → KI-Anschluss, wenn du einen API-Schlüssel hast und die KI auf deinem PC eingerichtet ist. Agenten für Routine mit „lokal: gut“ arbeiten dann kostenlos auf deinem PC, alles andere über Claude. Fällt die KI auf deinem PC aus, springt Claude nicht still ein, damit dich keine Kosten überraschen. Der Verbrauch im Profil zeigt beides getrennt.</p>
 </details>
 
 <h2 id="daten">Daten und Datenschutz</h2>
 <details class="box" id="anthropic">
 <summary>Was geht an Anthropic, und was bleibt auf meinem PC?</summary>
 <p>Alles liegt auf deinem PC. An Claude geht nur, was ein Agent für seinen Bericht braucht, etwa gekürzte Bewertungen oder Betreffzeilen, und das erst, nachdem der Filter es geprüft hat. Unter Einstellungen → KI-Anschluss steht genau, was an Claude geht.</p>
+</details>
+<details class="box" id="daten_wohin">
+<summary>Wohin gehen meine Daten?</summary>
+<p>Mit dem API-Schlüssel geht nur der gefilterte Text, den ein Agent braucht, an Claude von Anthropic. Mit der KI auf deinem PC gehen sie nirgendwohin: Die Zentrale spricht nur mit Ollama unter einer Adresse auf diesem PC. Von der Zentrale aus geht dafür nur ins Netz, was du anklickst, nämlich die Installation von Ollama über winget und das Modell von ollama.com; dabei sieht der Anbieter wie bei jedem Download deine IP-Adresse, aber keine Inhalte. Ollama selbst ist ein eigenes Programm mit eigenen Bedingungen und kann zum Beispiel selbst nach Updates suchen.</p>
 </details>
 <details class="box" id="filter">
 <summary>Was macht der Filter?</summary>
@@ -205,6 +217,10 @@
 <details class="box" id="rot">
 <summary>Ein Agent ist rot oder „nicht eingerichtet“. Was tun?</summary>
 <p>Ein Klick auf die Figur öffnet das Profil mit dem Fehler, einer Lösung und dem Weg zur Einrichtung. „Einrichtung prüfen“ zeigt alle Anschlüsse auf einen Blick, mit Ampel.</p>
+</details>
+<details class="box" id="nicht_lokal">
+<summary>Warum läuft ein Agent nicht lokal?</summary>
+<p>Manche Aufgaben brauchen Claude, etwa Konrads Suche nach der Konkurrenz im Netz oder Simons Prüfung eines neuen Skills. Solche Aufträge startet die Zentrale lokal gar nicht und legt dir einen Hinweis in die Mappe. Steht im Profil „lokal: nicht empfohlen“, läuft der Agent zwar, trifft aber oft die Form nicht; ein stärkeres Modell, „Gemischt“ oder der API-Schlüssel helfen.</p>
 </details>
 <details class="box" id="uhr">
 <summary>Google lehnt ab, obwohl alles stimmt.</summary>
