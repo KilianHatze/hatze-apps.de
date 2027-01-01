@@ -202,8 +202,8 @@ article.doc details[open] summary { margin-bottom: 8px; }
 .fenster figcaption { text-align: center; font-size: 15px; opacity: .75; padding: 16px; background: #2a2557; }
 .bildpaar { display: grid; gap: 18px; max-width: 460px; justify-self: end; }
 .bildpaar figure { margin: 0; border-radius: 10px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 24px 48px -20px rgba(0,0,0,.6); }
-@media (max-width: 1060px) { .bildpaar { justify-self: start; max-width: 100%; grid-template-columns: 1fr 1fr; } }
-@media (max-width: 560px) { .bildpaar { grid-template-columns: 1fr; } .fenster { margin-top: 56px; } .fenster .leiste i { width: 32px; } .fenster .leiste i::before, .fenster .leiste i:nth-of-type(3)::after { left: 11px; } }
+@media (max-width: 1060px) { .bildpaar { justify-self: start; max-width: 100%; grid-template-columns: 1fr 1fr; } .bildpaar figure:nth-child(3) { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .bildpaar { grid-template-columns: 1fr; } .bildpaar figure:nth-child(3) { grid-column: auto; } .fenster { margin-top: 56px; } .fenster .leiste i { width: 32px; } .fenster .leiste i::before, .fenster .leiste i:nth-of-type(3)::after { left: 11px; } }
 
 /* Hatze Soccer */
 .kapitel.soccer { background: #0e1636; color: #eaf0ff; --akzent: #ffc21a; }
